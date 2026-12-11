@@ -9,13 +9,13 @@
  * Gallium (Layer 0): Default layer with home row mods
  *   - Home row mods: N=Alt, R=Shift, T=Ctrl, S=Super (left); H=Super, A=Ctrl, E=Shift, I=Alt (right)
  *   - Thumbs: Magic Shift | Magic Key | To Layer 0 | Herdr | Space/Nav | NumSym
- *   - Magic Shift (urob): left outer thumb; tap=sticky shift, shift+tap=caps word, hold=shift
+ *   - Magic Shift (urob): left outer thumb; tap=sticky shift, hold=shift
  *   - Herdr: right inner thumb; tap=Ctrl+H (herdr prefix)
  *   - To Layer 0: left inner thumb; exits any active layer
- *   - Magic Key: tap after letter=repeat, after `=```+newline, after ~=slash, after undo=redo, after copy=cut, after delete/backspace=delete word, after space='the', after .='./', after a/e/i/t/s=ă/â/î/ț/ș (Ă/Â/Î/Ț/Ș if shifted, via RG(letter) in XKB), Gallium SFBs: P→H, H→Y, Y→P, C→S, W→S, G→S, U→E, O→A, R→L, L→R, F→Y, K→Y, Z→Y; Shift+Magic Key=caps word, Alt+Magic Key=sticky fn layer
+ *   - Magic Key: tap after letter=repeat, after `=```+newline, after ~=slash, after undo=redo, after copy=cut, after delete/backspace=delete word, after space='the', after .='./', after a/e/i/t/s=ă/â/î/ț/ș (Ă/Â/Î/Ț/Ș if shifted, via RG(letter) in XKB), Gallium SFBs: P→H, H→Y, Y→P, C→S, W→S, G→S, U→E, O→A, R→L, L→R, F→Y, K→Y, Z→Y; Shift+Magic Key=caps word, Ctrl+Magic Key=num_word (smartnum), Alt+Magic Key=sticky fn layer
  *   - NumSym thumb key (right outer): tap=sticky num_sym, shift+tap=sticky fn, hold=momentary smartnum, shift+hold=momentary fn
  *   - Combos (50ms timeout / 50ms require-prior-idle):
- *     - Horizontal: Z+F = Escape (layer 0) / Exit to layer 0 (layers 1-5), C+V = Undo (Shift+C+V = Redo),
+ *     - Horizontal: C+V = Escape (layer 0) / Exit to layer 0 (layers 1-5), Z+F = Undo (Shift+Z+F = Redo),
  *       S+G = Return, W+J = Cut, Y+H = Tab, K+P = Left Click
  *     - Vertical symbols: R+Q = ~, S+W = `, Z+Y = :, Y+K = ;
  *     - Vertical edit: L+R = Paste, D+T = Backspace, T+M = Delete, C+S = Copy (Shift+C+S = Cut)
@@ -27,8 +27,7 @@
  *   - Top row: &987[] ]%_=|
  *   - Home row: 0654() ) / - + * with home row mods (0=Alt, 6=Shift, 5=Ctrl, 4=Super, /=Super, -=Ctrl, +=Shift, *=Alt)
  *   - Bottom row: ^321{} }@#blsh$
- *   - Thumbs: trans | trans | trans | trans | trans | smartnum_tap 4 4
- *   - smartnum_tap thumb key: hold = momentary smartnum layer, tap = num_word (smartnum until a non-number key)
+ *   - Thumbs: trans | trans | trans | trans | trans | trans
  *   - Activated by NumSym thumb key on default layer: tap = sticky num_sym, hold = momentary smartnum
  *
  * SmartNum (Layer 4): Number layer (urob's auto-layer)
@@ -36,7 +35,7 @@
  *   - Right side: NumSym symbols (]%_=|, ) / - + *, }@#blsh$ )
  *   - Thumbs: trans | trans | trans | trans | trans | trans
  *   - Activated by holding the NumSym thumb key from the default layer (momentary)
- *   - Double-tap NumSym thumb key: num_word mode, auto-exits on the first non-number key
+ *   - Ctrl+Magic Key: num_word mode, auto-exits on the first non-number key
  *
  * Fn Layer (Layer 2): Function keys and keyboard layer activation
  *   - Left side: F-keys (F10/F9/F8/F7/C-A-F3, F11/F6/F5/F4/C-A-F2, F12/F3/F2/F1/C-A-F1) mirrored by finger
@@ -112,7 +111,7 @@
                 &kp B           &kp L           &kp D           &kp C           &kp V           &kp Z  &kp F           &kp O              &kp U              &slash_morph
                 &hml LALT N     &hml_shift LSFT R     &hml LCTRL T    &hml LGUI S     &kp G           &kp Y  &hmr LGUI H     &hmr RCTRL A       &hmr_shift RSFT E        &hmr RALT I
                 &kp X           &kp Q           &kp M           &kp W           &kp J           &kp K  &kp P           &kp COMMA          &kp SQT            &kp DOT
-                                                &magic_shift LSHIFT 0  &magic_key_morph  &to 0  &kp LC(H)  &space_nav 5 0  &numsym_tap 0 0
+                                                &magic_shift LSHIFT LSHIFT  &magic_key_morph  &to 0  &kp LC(H)  &space_nav 5 0  &numsym_tap 0 0
             >;
         };
 
@@ -158,13 +157,13 @@
             // |  &  |  9  |  8  |  7  |  [  |   |  ]  |  %  |  _  |  =  |  |  |
             // | 0+A | 6+S | 5+C | 4+G |  (  |   |  )  | /+G | -+C | ++S | *+A |
             // |  ^  |  3  |  2  |  1  |  {  |   |  }  |  @  |  #  |  $  | blsh|
-            //      | trans | trans | trans |   | trans | trans | smartnum |
+            //      | trans | trans | trans |   | trans | trans | trans |
             // Home row mods: 0=Alt, 6=Shift, 5=Ctrl, 4=Super (left); /=Super, -=Ctrl, +=Shift, *=Alt (right)
             bindings = <
                 &kp AMPS        &kp N9          &kp N8          &kp N7          &kp LBKT        &kp RBKT        &kp PRCNT       &kp UNDER       &kp EQUAL       &kp PIPE
                 &hml LALT N0    &hml_shift LSFT N6    &hml LCTRL N5   &hml LGUI N4    &kp LPAR        &kp RPAR        &hmr LGUI FSLH  &hmr RCTRL MINUS &hmr_shift RSFT PLUS  &hmr RALT ASTRK
                 &kp CARET       &kp N3          &kp N2          &kp N1          &kp LBRC        &kp RBRC        &kp AT          &kp HASH        &kp DLLR        &kp BSLH
-                                                &trans  &trans  &trans   &trans  &trans  &smartnum_tap 4 4
+                                                &trans  &trans  &trans   &trans  &trans  &trans
             >;
         };
 

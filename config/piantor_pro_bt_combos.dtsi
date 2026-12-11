@@ -6,21 +6,21 @@ combos {
     combo_escape {
         timeout-ms = <50>;
         require-prior-idle-ms = <50>;
-        key-positions = <5 6>;  // Z+F → Esc
+        key-positions = <3 4>;  // C+V → Esc
         bindings = <&kp ESC>;
         layers = <0>;
     };
     combo_exit {
         timeout-ms = <50>;
         require-prior-idle-ms = <50>;
-        key-positions = <5 6>;  // Z+F → Exit to default layer
+        key-positions = <3 4>;  // C+V → Exit to default layer
         bindings = <&to 0>;
         layers = <1 2 3 4 5>;
     };
     combo_undo {
         timeout-ms = <50>;
         require-prior-idle-ms = <50>;
-        key-positions = <3 4>;  // C+V → Undo
+        key-positions = <5 6>;  // Z+F → Undo
         bindings = <&undo_redo>;
         layers = <0 1 2 3 4 5>;
     };

@@ -372,10 +372,16 @@ magic_key: magic_key {
         strict-modifiers;
     };
 };
+magic_key_ctrl: magic_key_or_num_word {
+    compatible = "zmk,behavior-mod-morph";
+    #binding-cells = <0>;
+    bindings = <&magic_key>, <&num_word 4>;
+    mods = <(MOD_LCTL|MOD_RCTL)>;
+};
 magic_key_fn: magic_key_or_fn {
     compatible = "zmk,behavior-mod-morph";
     #binding-cells = <0>;
-    bindings = <&magic_key>, <&sl 2>;
+    bindings = <&magic_key_ctrl>, <&sl 2>;
     mods = <(MOD_LALT|MOD_RALT)>;
 };
 magic_key_morph: magic_key_or_caps {
@@ -384,19 +390,13 @@ magic_key_morph: magic_key_or_caps {
     bindings = <&magic_key_fn>, <&caps_word>;
     mods = <(MOD_LSFT|MOD_RSFT)>;
 };
-magic_shift_tap: magic_shift_tap {
-    compatible = "zmk,behavior-mod-morph";
-    #binding-cells = <0>;
-    bindings = <&sk LSHIFT>, <&caps_word>;
-    mods = <(MOD_LSFT)>;
-};
 magic_shift: magic_shift {
     compatible = "zmk,behavior-hold-tap";
     #binding-cells = <2>;
     flavor = "tap-preferred";
     tapping-term-ms = <200>;
     quick-tap-ms = <175>;
-    bindings = <&kp>, <&magic_shift_tap>;
+    bindings = <&kp>, <&sk>;
 };
 
 // Tap-dance behaviors for dangerous actions (require double-tap)
@@ -652,16 +652,6 @@ fn_layer_noshift: fn_layer_release_shift {
     compatible = "zmk,behavior-macro";
     #binding-cells = <0>;
     bindings = <&sl 2>, <&macro_release &kp LSHIFT &kp RSHIFT>;
-};
-// NumSym-layer thumb key: hold = momentary smartnum (&mo), tap = num_word, so
-// double-tapping NumSym from the default layer enters smartnum word mode.
-smartnum_tap: smartnum_toggle_hold {
-    compatible = "zmk,behavior-hold-tap";
-    #binding-cells = <2>;
-    flavor = "balanced";
-    tapping-term-ms = <280>;
-    quick-tap-ms = <225>;
-    bindings = <&mo>, <&num_word>;
 };
 fn_sticky_hold: fn_sticky_hold {
     compatible = "zmk,behavior-hold-tap";
